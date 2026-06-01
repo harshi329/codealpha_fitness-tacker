@@ -1,0 +1,312 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+--bg:#0f172a;
+--card:#1e293b;
+--accent:#06b6d4;
+--accent2:#3b82f6;
+--text:#ffffff;
+--muted:#94a3b8;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+min-height:100vh;
+position:relative;
+}
+
+/* Premium Background */
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top left,
+rgba(59,130,246,.15),
+transparent 35%),
+
+radial-gradient(circle at top right,
+rgba(6,182,212,.15),
+transparent 35%);
+pointer-events:none;
+z-index:-1;
+}
+
+/* Layout */
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:30px;
+}
+
+/* Cards */
+
+.hero-card,
+.chart-card,
+.timeline-card,
+.card{
+background:rgba(30,41,59,.8);
+-webkit-backdrop-filter: blur(20px);
+backdrop-filter: blur(20px);
+border:1px solid rgba(255,255,255,.08);
+border-radius:24px;
+box-shadow:
+0 10px 30px rgba(0,0,0,.25);
+}
+
+.hero-card{
+padding:35px;
+text-align:center;
+margin-bottom:30px;
+}
+
+.hero-card p{
+color:var(--muted);
+margin-top:8px;
+}
+
+/* Progress Ring */
+
+.ring{
+position:relative;
+width:220px;
+height:220px;
+margin:30px auto;
+}
+
+.ring svg{
+transform:rotate(-90deg);
+}
+
+.bg{
+fill:none;
+stroke:#334155;
+stroke-width:12;
+}
+
+.progress-ring{
+fill:none;
+stroke:var(--accent);
+stroke-width:12;
+stroke-linecap:round;
+stroke-dasharray:565;
+stroke-dashoffset:565;
+transition:2s ease;
+filter:drop-shadow(0 0 10px rgba(6,182,212,.4));
+}
+
+.ring-text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+}
+
+.ring-text h2{
+font-size:2rem;
+}
+
+.ring-text span{
+color:var(--muted);
+}
+
+/* Stats */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+padding:25px;
+text-align:center;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+border-color:rgba(6,182,212,.3);
+}
+
+.card h3{
+color:var(--muted);
+margin-bottom:10px;
+}
+
+.card h2{
+font-size:2rem;
+color:var(--accent);
+}
+
+/* Chart */
+
+.chart-card,
+.timeline-card{
+padding:25px;
+margin-bottom:30px;
+}
+
+.chart-card h2,
+.timeline-card h2{
+margin-bottom:20px;
+}
+
+/* Timeline */
+
+.timeline-card ul{
+list-style:none;
+}
+
+.timeline-card li{
+padding:15px;
+margin-bottom:12px;
+background:rgba(255,255,255,.04);
+border-left:4px solid var(--accent);
+border-radius:12px;
+transition:.3s;
+}
+
+.timeline-card li:hover{
+transform:translateX(5px);
+}
+
+/* Floating Button */
+
+.fab{
+position:fixed;
+right:30px;
+bottom:30px;
+width:65px;
+height:65px;
+border:none;
+border-radius:50%;
+font-size:30px;
+background:linear-gradient(
+135deg,
+var(--accent),
+var(--accent2)
+);
+color:white;
+cursor:pointer;
+box-shadow:
+0 10px 25px rgba(6,182,212,.4);
+transition:.3s;
+}
+
+.fab:hover{
+transform:scale(1.08);
+}
+
+/* Modal */
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+-webkit-backdrop-filter: blur(6px);
+backdrop-filter: blur(6px);
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+.modal-content{
+background:var(--card);
+padding:30px;
+border-radius:20px;
+width:380px;
+max-width:90%;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.modal-content h2{
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:14px;
+margin-bottom:15px;
+border:none;
+border-radius:12px;
+background:#334155;
+color:white;
+outline:none;
+}
+
+input::placeholder{
+color:#cbd5e1;
+}
+
+.modal-content button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:linear-gradient(
+135deg,
+var(--accent),
+var(--accent2)
+);
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+/* Toast */
+
+.toast{
+position:fixed;
+top:20px;
+right:20px;
+background:#10b981;
+color:white;
+padding:15px 25px;
+border-radius:12px;
+font-weight:600;
+opacity:0;
+transform:translateY(-20px);
+transition:.4s;
+z-index:9999;
+}
+
+.toast.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.hero-card{
+padding:20px;
+}
+
+.ring{
+transform:scale(.9);
+}
+
+.card h2{
+font-size:1.5rem;
+}
+
+.fab{
+width:60px;
+height:60px;
+}
+}

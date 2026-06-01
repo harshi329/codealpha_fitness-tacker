@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Tracker Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+
+<div class="container">
+
+    <div class="hero-card">
+        <h1>🏋 Fitness Tracker</h1>
+        <p>Track your daily fitness journey</p>
+
+        <div class="ring">
+            <svg width="220" height="220">
+                <circle class="bg" cx="110" cy="110" r="90"></circle>
+                <circle class="progress-ring" cx="110" cy="110" r="90"></circle>
+            </svg>
+
+            <div class="ring-text">
+                <h2 id="percent">0%</h2>
+                <span>Goal</span>
+            </div>
+        </div>
+
+        <h3 id="goalSteps">0 / 10000 Steps</h3>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>🚶 Steps</h3>
+            <h2 id="stepsCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>🔥 Calories</h3>
+            <h2 id="calorieCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>💧 Water</h3>
+            <h2 id="waterCount">0L</h2>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Workouts</h3>
+            <h2 id="workoutCount">0</h2>
+        </div>
+
+    </div>
+
+    <div class="chart-card">
+        <center><h2>Fitness Trends</h2></center>
+        <canvas id="chart"></canvas>
+    </div>
+
+    <div class="timeline-card">
+        <h2>Activity Timeline</h2>
+        <ul id="timeline"></ul>
+    </div>
+
+</div>
+
+<button class="fab" onclick="openModal()">+</button>
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <h2>Add Activity</h2>
+
+        <input type="number" id="steps" placeholder="Steps">
+
+        <input type="number" id="calories" placeholder="Calories">
+
+        <input type="number" id="water" placeholder="Water Intake (L)">
+
+        <input type="text" id="activity" placeholder="Activity Name">
+
+        <button onclick="saveActivity()">Save Activity</button>
+
+    </div>
+
+</div>
+<div id="toast" class="toast">
+    ✅ Activity Saved Successfully
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
